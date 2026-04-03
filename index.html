@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poornambika Ananthagiri – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff; --bg: #f7f4ff; --violet: #7c3aed;
+      --violet-light: #ede9fe; --violet-mid: #ddd6fe; --violet-dark: #5b21b6;
+      --text: #1e1b2e; --muted: #6b7280; --border: #e5e0f8; --card: #ffffff;
+      --radius: 16px; --font-h: 'Playfair Display', serif; --font-b: 'Plus Jakarta Sans', sans-serif;
+      --shadow: 0 4px 28px rgba(124,58,237,0.09); --shadow-hover: 0 10px 36px rgba(124,58,237,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); background: var(--bg); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--violet-mid); border-radius: 10px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border); height: 62px; padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 14px rgba(124,58,237,0.07);
+    }
+    .nav-logo { font-family: var(--font-h); font-size: 1.15rem; font-weight: 800; color: var(--violet); }
+    .nav-links { display: flex; gap: 0.1rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.79rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--violet-light); color: var(--violet); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--violet); border-radius: 2px; }
+
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 88px 6% 68px; }
+    .sec-header { margin-bottom: 2.5rem; }
+    .sec-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--violet);
+      background: var(--violet-light); border: 1px solid var(--violet-mid);
+      padding: 4px 14px; border-radius: 100px; margin-bottom: 0.6rem;
+    }
+    .sec-title { font-family: var(--font-h); font-size: 2.1rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .sec-title span { color: var(--violet); }
+    .sec-line { width: 48px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--violet), #a78bfa); margin-top: 0.9rem; }
+
+    #hero { min-height: 100vh; background: var(--white); display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero-bg-blob {
+      position: absolute; top: 0; right: 0; width: 52%; height: 100%;
+      background: linear-gradient(135deg, var(--violet-light) 0%, #f0e8ff 100%);
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%); z-index: 0;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; padding: 80px 6% 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center;
+      width: 100%; position: relative; z-index: 1;
+    }
+    .hero-img-col { display: flex; justify-content: center; align-items: center; position: relative; }
+
+    /* ── PHOTO SIZE CHANGED HERE ── */
+    .hero-img-frame {
+      width: 260px; height: 300px;
+      border-radius: 44% 56% 56% 44% / 46% 44% 56% 54%;
+      overflow: hidden; position: relative;
+      box-shadow: 0 28px 70px rgba(124,58,237,0.25);
+      animation: morphBlob 9s ease-in-out infinite;
+      border: 5px solid var(--white); outline: 3px solid var(--violet-mid);
+    }
+    .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    @keyframes morphBlob {
+      0%,100% { border-radius: 44% 56% 56% 44% / 46% 44% 56% 54%; }
+      33%      { border-radius: 62% 38% 42% 58% / 58% 62% 38% 42%; }
+      66%      { border-radius: 52% 48% 58% 42% / 50% 46% 54% 50%; }
+    }
+    .float-badge {
+      position: absolute; background: var(--white); border-radius: 12px;
+      padding: 9px 16px; box-shadow: 0 8px 28px rgba(124,58,237,0.18);
+      font-size: 0.74rem; font-weight: 700; color: var(--violet);
+      white-space: nowrap; animation: floatY 3s ease-in-out infinite;
+      border: 1px solid var(--violet-mid);
+    }
+    .float-badge i { margin-right: 5px; }
+    .float-badge-1 { top: 12%; left: -16%; animation-delay: 0s; }
+    .float-badge-2 { bottom: 14%; right: -12%; animation-delay: 1.6s; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    .hero-text { display: flex; flex-direction: column; gap: 1.1rem; }
+    .hero-greeting {
+      font-size: 0.8rem; font-weight: 700; color: var(--violet);
+      letter-spacing: 0.15em; text-transform: uppercase; display: flex; align-items: center; gap: 9px;
+    }
+    .hero-greeting::before { content:''; display:block; width:30px; height:2px; background:var(--violet); border-radius:1px; }
+    .hero-name { font-family: var(--font-h); font-size: clamp(2.1rem,4.2vw,3.1rem); font-weight: 800; line-height: 1.1; }
+    .hero-name em { color: var(--violet); font-style: normal; }
+    .hero-role {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      background: var(--violet-light); border: 1px solid var(--violet-mid);
+      border-radius: 100px; padding: 6px 18px; font-size: 0.82rem; font-weight: 600; color: var(--violet);
+    }
+    .hero-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.85; max-width: 430px; }
+    .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: var(--font-h); font-size: 1.6rem; font-weight: 800; color: var(--violet); display: block; }
+    .stat-label { font-size: 0.69rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 100px;
+      background: var(--violet); color: #fff; font-size: 0.84rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer; letter-spacing: 0.04em;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.32); transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--violet-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 100px;
+      border: 2px solid var(--violet-mid); color: var(--violet); font-size: 0.84rem; font-weight: 700;
+      text-decoration: none; background: transparent; cursor: pointer; letter-spacing: 0.04em;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--violet); background: var(--violet-light); transform: translateY(-2px); }
+
+    .about-strip { background: var(--violet); padding: 22px 6%; }
+    .about-strip-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .about-item { display: flex; align-items: center; gap: 12px; }
+    .about-item i { font-size: 1.35rem; color: rgba(255,255,255,0.65); }
+    .about-item-label { font-size: 0.69rem; color: rgba(255,255,255,0.58); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    .about-item-val { font-size: 0.86rem; color: #fff; font-weight: 600; }
+
+    #education { background: var(--white); }
+    .edu-timeline { display: flex; flex-direction: column; position: relative; padding-left: 28px; }
+    .edu-timeline::before {
+      content:''; position:absolute; left:8px; top:0; bottom:0; width:2px;
+      background: linear-gradient(180deg, var(--violet) 0%, var(--violet-mid) 100%); border-radius:1px;
+    }
+    .edu-item { position:relative; padding: 0 0 2.2rem 2.2rem; }
+    .edu-item:last-child { padding-bottom: 0; }
+    .edu-item::before {
+      content:''; position:absolute; left:-20px; top:10px; width:14px; height:14px;
+      border-radius:50%; background:var(--violet); border:3px solid var(--white); box-shadow:0 0 0 3px var(--violet-mid);
+    }
+    .edu-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:1.4rem 1.6rem; box-shadow:var(--shadow); transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .edu-card:hover { transform:translateX(6px); box-shadow:var(--shadow-hover); }
+    .edu-degree { font-family:var(--font-h); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:5px; }
+    .edu-inst { font-size:0.86rem; color:var(--violet); font-weight:600; margin-bottom:8px; }
+    .edu-year { display:inline-block; font-size:0.73rem; color:var(--muted); background:var(--violet-light); border-radius:100px; padding:3px 13px; font-weight:600; }
+
+    #skills { background: var(--bg); }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:1rem; }
+    .skill-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:14px;
+      padding:1.3rem 0.9rem 1.1rem; display:flex; flex-direction:column; align-items:center; gap:9px;
+      font-size:0.8rem; font-weight:600; color:var(--muted);
+      box-shadow:var(--shadow); cursor:default; position:relative; overflow:hidden;
+      transition:transform 0.22s, box-shadow 0.22s, border-color 0.22s, color 0.22s;
+    }
+    .skill-card::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg,var(--violet),#a78bfa);
+      transform:scaleX(0); transform-origin:left; transition:transform 0.25s;
+    }
+    .skill-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--violet-mid); color:var(--violet); }
+    .skill-card:hover::after { transform:scaleX(1); }
+    .skill-card i { font-size:1.9rem; color:var(--violet); transition:transform 0.22s; }
+    .skill-card:hover i { transform:scale(1.12); }
+    .skill-bar { width:100%; height:3px; background:var(--violet-light); border-radius:2px; margin-top:4px; }
+    .skill-fill { height:100%; background:linear-gradient(90deg,var(--violet),#a78bfa); border-radius:2px; }
+
+    #projects { background: var(--white); }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(305px,1fr)); gap:1.3rem; }
+    .project-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:1.7rem; display:flex; flex-direction:column; gap:0.85rem;
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+      transition:transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+    .project-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--violet),#a78bfa); }
+    .project-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--violet-mid); }
+    .project-top { display:flex; justify-content:space-between; align-items:center; }
+    .project-emoji { width:48px; height:48px; border-radius:13px; background:var(--violet-light); display:flex; align-items:center; justify-content:center; font-size:1.35rem; }
+    .proj-num { font-family:var(--font-h); font-size:2rem; font-weight:800; color:var(--violet-mid); }
+    .project-title { font-family:var(--font-h); font-size:1.08rem; font-weight:700; color:var(--text); }
+    .project-desc { font-size:0.84rem; color:var(--muted); line-height:1.72; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .tag { font-size:0.71rem; padding:4px 12px; border-radius:100px; background:var(--violet-light); color:var(--violet); font-weight:700; }
+
+    #achievements { background: var(--bg); }
+    .achieve-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.1rem; }
+    .achieve-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:1.6rem 1.3rem; display:flex; flex-direction:column; align-items:center; gap:0.75rem;
+      box-shadow:var(--shadow); text-align:center; transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .achieve-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+    .achieve-icon { width:54px; height:54px; border-radius:15px; background:var(--violet-light); display:flex; align-items:center; justify-content:center; font-size:1.45rem; color:var(--violet); }
+    .achieve-title { font-family:var(--font-h); font-size:0.97rem; font-weight:700; color:var(--text); }
+    .achieve-desc { font-size:0.79rem; color:var(--muted); line-height:1.62; }
+
+    #contact { background: var(--white); }
+    .contact-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:2.8rem; }
+    .contact-left p { font-size:0.89rem; color:var(--muted); line-height:1.85; margin-bottom:1.5rem; }
+    .msg-form { display:flex; flex-direction:column; gap:0.9rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; }
+    .form-group { display:flex; flex-direction:column; gap:5px; }
+    .form-group label { font-size:0.72rem; font-weight:700; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; }
+    .form-group input, .form-group textarea {
+      background:var(--bg); border:1.5px solid var(--border); border-radius:10px;
+      padding:10px 14px; color:var(--text); font-family:var(--font-b);
+      font-size:0.86rem; outline:none; resize:none; transition:border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color:var(--violet); box-shadow:0 0 0 3px rgba(124,58,237,0.1); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:#c4b5fd; }
+    .form-submit {
+      align-self:flex-start; padding:11px 28px; border-radius:100px; background:var(--violet); color:#fff;
+      font-size:0.84rem; font-weight:700; border:none; cursor:pointer; font-family:var(--font-b);
+      letter-spacing:0.04em; box-shadow:0 4px 20px rgba(124,58,237,0.3); transition:background 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { background:var(--violet-dark); transform:translateY(-2px); }
+    .social-row { display:flex; gap:0.75rem; margin-top:1.5rem; flex-wrap:wrap; }
+    .social-icon {
+      width:44px; height:44px; border-radius:12px; background:var(--violet-light);
+      border:1.5px solid var(--violet-mid); display:flex; align-items:center; justify-content:center;
+      color:var(--violet); font-size:1.05rem; text-decoration:none;
+      transition:background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .social-icon:hover { background:var(--violet); color:#fff; transform:translateY(-3px); box-shadow:0 6px 20px rgba(124,58,237,0.3); }
+    .contact-right { display:flex; flex-direction:column; gap:1rem; padding-top:0.2rem; }
+    .contact-card {
+      background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:1.1rem 1.3rem; display:flex; align-items:center; gap:1rem;
+      text-decoration:none; color:var(--text); box-shadow:var(--shadow);
+      transition:border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover { border-color:var(--violet); transform:translateX(5px); box-shadow:var(--shadow-hover); }
+    .contact-card-icon { width:42px; height:42px; border-radius:12px; background:var(--violet-light); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--violet); font-size:1.05rem; }
+    .contact-card-label { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:700; }
+    .contact-card-val { font-size:0.83rem; font-weight:600; color:var(--text); word-break:break-all; }
+    .contact-quote {
+      background:linear-gradient(135deg,var(--violet) 0%,#6d28d9 100%); border-radius:var(--radius);
+      padding:1.3rem 1.4rem; color:#fff; font-size:0.86rem; font-style:italic; line-height:1.75;
+      position:relative; margin-top:0.3rem;
+    }
+    .contact-quote::before { content:'\201C'; font-size:3.5rem; font-family:var(--font-h); position:absolute; top:-10px; left:14px; color:rgba(255,255,255,0.2); line-height:1; }
+
+    footer { background:var(--text); color:rgba(255,255,255,0.55); text-align:center; padding:2rem 6%; font-size:0.76rem; letter-spacing:0.05em; }
+    footer strong { color:#a78bfa; }
+
+    .back-top {
+      position:fixed; bottom:26px; right:26px; z-index:100;
+      width:44px; height:44px; border-radius:12px; background:var(--violet); color:#fff;
+      border:none; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(124,58,237,0.38); opacity:0; pointer-events:none;
+      transition:opacity 0.3s, transform 0.2s;
+    }
+    .back-top.show { opacity:1; pointer-events:all; }
+    .back-top:hover { transform:translateY(-3px); }
+
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .reveal-left { opacity:0; transform:translateX(-34px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .reveal-left.visible { opacity:1; transform:none; }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns:1fr; text-align:center; padding-top:80px; padding-bottom:40px; }
+      .hero-img-col { order:-1; }
+      /* ── MOBILE SIZE CHANGED HERE ── */
+      .hero-img-frame { width: 180px; height: 210px; }
+      .float-badge-1 { left:0; } .float-badge-2 { right:0; }
+      .hero-greeting, .hero-btns, .hero-stats { justify-content:center; }
+      .hero-desc, .hero-role { margin:0 auto; }
+      .hero-bg-blob { width:100%; height:45%; top:auto; bottom:0; clip-path:ellipse(100% 60% at 50% 100%); }
+      .contact-grid { grid-template-columns:1fr; }
+      .about-strip-inner { flex-direction:column; gap:0.9rem; }
+    }
+    @media (max-width: 640px) {
+      nav { padding:0 5%; }
+      .nav-links { display:none; flex-direction:column; position:absolute; top:62px; left:0; right:0; background:var(--white); border-bottom:1px solid var(--border); padding:1rem 5%; }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      .form-row { grid-template-columns:1fr; }
+      .sec-title { font-size:1.7rem; }
+      /* ── SMALL MOBILE SIZE CHANGED HERE ── */
+      .hero-img-frame { width: 160px; height: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Poornambika.</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Highlights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-blob"></div>
+  <div class="hero-inner">
+
+    <div class="hero-img-col reveal-left">
+      <div class="hero-img-frame">
+        <img src="data:image/jpeg;base64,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" alt="Poornambika Ananthagiri"/>
+      </div>
+      <div class="float-badge float-badge-1"><i class="fas fa-laptop-code"></i> CSE Student</div>
+      <div class="float-badge float-badge-2"><i class="fas fa-star"></i> 3 Projects</div>
+    </div>
+
+    <div class="hero-text reveal">
+      <div class="hero-greeting">Hello, I'm</div>
+      <h1 class="hero-name">Ananthagiri<br/><em>Poornambika</em></h1>
+      <div class="hero-role"><i class="fas fa-graduation-cap" style="font-size:0.8rem"></i> B.Tech CSE &nbsp;·&nbsp; 2nd Year</div>
+      <p class="hero-desc">A passionate Computer Science student at Pragati Engineering College, Surampalem. I love building real-world solutions through machine learning, web development, and clean code.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Projects</span></div>
+        <div class="stat-item"><span class="stat-num">6+</span><span class="stat-label">Skills</span></div>
+        <div class="stat-item"><span class="stat-num">2nd</span><span class="stat-label">Year</span></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary"><i class="fas fa-folder-open"></i> My Projects</a>
+        <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-item"><i class="fas fa-university"></i><div><div class="about-item-label">College</div><div class="about-item-val">Pragati Engineering College, Surampalem</div></div></div>
+    <div class="about-item"><i class="fas fa-book-open"></i><div><div class="about-item-label">Branch</div><div class="about-item-val">B.Tech Computer Science Engineering</div></div></div>
+    <div class="about-item"><i class="fas fa-calendar-alt"></i><div><div class="about-item-label">Year</div><div class="about-item-val">2nd Year · 2024 – Present</div></div></div>
+    <div class="about-item"><i class="fas fa-map-marker-alt"></i><div><div class="about-item-label">Location</div><div class="about-item-val">Andhra Pradesh, India</div></div></div>
+  </div>
+</div>
+
+<section id="education">
+  <div class="section-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-tag"><i class="fas fa-graduation-cap"></i> Education</div>
+      <h2 class="sec-title">My Academic <span>Journey</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-timeline reveal">
+      <div class="edu-item">
+        <div class="edu-card">
+          <div class="edu-degree">B.Tech – Computer Science Engineering</div>
+          <div class="edu-inst">Pragati Engineering College, Surampalem</div>
+          <span class="edu-year">2024 – Present</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-card">
+          <div class="edu-degree">Diploma – Computer Engineering</div>
+          <div class="edu-inst">Kakinada Institute of Technology and Science (KITS)</div>
+          <span class="edu-year">2021 – 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-tag"><i class="fas fa-code"></i> Skills</div>
+      <h2 class="sec-title">What I <span>Know</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card"><i class="fab fa-html5"></i>HTML<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-card"><i class="fab fa-css3-alt"></i>CSS<div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-card"><i class="fab fa-python"></i>Python<div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-card"><i class="fas fa-database"></i>SQL<div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-card"><i class="fas fa-code"></i>C / C++<div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      <div class="skill-card"><i class="fas fa-table-columns"></i>DBMS<div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-tag"><i class="fas fa-folder-open"></i> Projects</div>
+      <h2 class="sec-title">Things I've <span>Built</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <div class="project-top"><div class="project-emoji">🧬</div><span class="proj-num">01</span></div>
+        <div class="project-title">Drug Discovery Prediction</div>
+        <p class="project-desc">ML model to predict potential drug candidates and accelerate the discovery pipeline using real bioactivity datasets.</p>
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">ML</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-top"><div class="project-emoji">🖊️</div><span class="proj-num">02</span></div>
+        <div class="project-title">Web Editor</div>
+        <p class="project-desc">Real-time in-browser code editor with live preview. Supports HTML, CSS, and JavaScript with instant rendering.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-top"><div class="project-emoji">🤖</div><span class="proj-num">03</span></div>
+        <div class="project-title">AI Chatbot</div>
+        <p class="project-desc">Intelligent conversational assistant built using NLP techniques and served through a lightweight Flask backend.</p>
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Flask</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="section-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-tag"><i class="fas fa-star"></i> Highlights</div>
+      <h2 class="sec-title">What Makes Me <span>Stand Out</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="achieve-grid reveal">
+      <div class="achieve-card"><div class="achieve-icon"><i class="fas fa-brain"></i></div><div class="achieve-title">ML Enthusiast</div><p class="achieve-desc">Built a drug discovery prediction model using real-world bioactivity data.</p></div>
+      <div class="achieve-card"><div class="achieve-icon"><i class="fas fa-laptop-code"></i></div><div class="achieve-title">Full-Stack Mindset</div><p class="achieve-desc">Developed a live web editor that runs HTML, CSS & JS in real time.</p></div>
+      <div class="achieve-card"><div class="achieve-icon"><i class="fas fa-robot"></i></div><div class="achieve-title">AI Builder</div><p class="achieve-desc">Created a functional AI chatbot with natural language understanding.</p></div>
+      <div class="achieve-card"><div class="achieve-icon"><i class="fas fa-award"></i></div><div class="achieve-title">Diploma Graduate</div><p class="achieve-desc">Completed Diploma in Computer Engineering from KITS before pursuing B.Tech.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-tag"><i class="fas fa-paper-plane"></i> Contact</div>
+      <h2 class="sec-title">Let's <span>Connect</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-left">
+        <p>I'm always open to discussing projects, collaborations, internship opportunities, or just a friendly tech chat. Feel free to reach out!</p>
+        <div class="msg-form">
+          <div class="form-row">
+            <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+          </div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="What's this about?"/></div>
+          <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Write your message here…"></textarea></div>
+          <button class="form-submit"><i class="fas fa-paper-plane"></i>&nbsp; Send Message</button>
+        </div>
+        <div class="social-row">
+          <a href="mailto:poornambikaananthagiri@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/poornambika-ananthagiri" class="social-icon" title="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/poornambika" class="social-icon" title="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <a href="mailto:poornambikaananthagiri@gmail.com" class="contact-card">
+          <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-card-label">Email</div><div class="contact-card-val">poornambikaananthagiri@gmail.com</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/poornambika-ananthagiri" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card-icon"><i class="fab fa-linkedin"></i></div>
+          <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-val">poornambika-ananthagiri</div></div>
+        </a>
+        <a href="https://github.com/poornambika" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card-icon"><i class="fab fa-github"></i></div>
+          <div><div class="contact-card-label">GitHub</div><div class="contact-card-val">github.com/poornambika</div></div>
+        </a>
+        <div class="contact-quote">"The only way to do great work is to love what you do — and I genuinely love building things with code."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with ❤️ by <strong>Ananthagiri Poornambika</strong> &nbsp;·&nbsp; B.Tech CSE Student &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(r => revealObs.observe(r));
+
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+    backTop.classList.toggle('show', window.scrollY > 300);
+  });
+</script>
+</body>
+</html>
